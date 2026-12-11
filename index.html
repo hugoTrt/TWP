@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>THE WORST PRESIDENT</title>
+  <meta name="description" content="Le jeu du Président en ligne, entre potes, façon console 32 bits.">
+  <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4nMWTPQ7DIAyFH1HmChgsps7corfsjXqHHKHKkDJncScjt3IIaYe86YF4HzY/DkrBJ0aHXuXpxFcTfOJlnnryiJQrZOhKNDT2lv0tyQ0AcL3dDwMeF0IFbClS3gX9fQabgEgZyzwhUm5WYgIkoIPNdoJPHHxiXgvzWqq35sR/3IK1e6uy3Rakd3mZ2psAeZbWQr2rgHXm/L/g9OCX7/wGppJYWRq1EM8AAAAASUVORK5CYII=">
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABX0lEQVR4nOVXsZGDMBBcayjAVqBxAR/ImStw8D18ld/DB67gsydwAR4C7A74gBFzknVIJwsTeGcYRoBuV7cHOoB3x2bu5m67H2qQ3O5Xloe9sdvuh75ra/BDG8uKUKnJfx8n71wbUQFh6muQc3Yq+oA7aOoPl7N3LkXftR6Hu964ASU9fv14k58lB8YsUg5t7AAAjSMPSZcAtbLvWmhjRwteQc6JUQDw+/1ZFEQbC21s0Vxna/I1nCMH/NopQbGAWlC3+3WjjRXZEK5easXhcp6+jk9noLQGHMQC5ghLxChg3K2kNlBCSSHS9E8CahDSepDgQUAqCyF5TAwnIvZJnwQ4GzikVpa78rA3yLIg9trRMYXUiqiAnGIMdjZWkAO3o3oCYjZwq88RF4sVtmZNbjBuLLkWw4MFqWIsBdeYrr8ZLRFU0klHBcz9SEhFpGIukgFJJ71YDeR20qv/G66Of0cisr14uxswAAAAAElFTkSuQmCC">
+  <link rel="preload" href="fonts/twp-pixel.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Logo du studio (symbole réutilisé au démarrage et en pied de page) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="studio-mark" viewBox="55 48 393 344"><polygon points="251.5,50.25 271.3,85 208.5,195.25 234,238.5 296.3,128.75 445.5,389.3 402.75,389.3 354,303.75 305.05,389.3 262.5,389.3 332.5,266.75 296.5,203.25 190.55,389.3 148,389.3 212.55,276 187.5,232.25 98,389.3 57.75,389.3"/></symbol>
+  </svg>
+
+  <!-- Scène 3D en fond -->
+  <canvas id="gl"></canvas>
+  <div id="crt" aria-hidden="true"></div>
+
+  <!-- ===== Démarrage de la console ===== -->
+  <section id="screen-boot" class="screen active">
+    <div id="boot-power" class="boot-power">
+      <div class="blink">▶ APPUIE POUR ALLUMER LA CONSOLE</div>
+      <div class="boot-hint">(clic, toucher ou n'importe quelle touche)</div>
+    </div>
+    <div id="boot-logo" class="boot-logo">
+      <svg class="studio" viewBox="50 45 402 398" role="img" aria-label="HT PROJECT">
+        <polygon class="st-mark" points="251.5,50.25 271.3,85 208.5,195.25 234,238.5 296.3,128.75 445.5,389.3 402.75,389.3 354,303.75 305.05,389.3 262.5,389.3 332.5,266.75 296.5,203.25 190.55,389.3 148,389.3 212.55,276 187.5,232.25 98,389.3 57.75,389.3"/>
+        <polygon class="st-shine" points="251.5,50.25 271.3,85 208.5,195.25 234,238.5 296.3,128.75 445.5,389.3 402.75,389.3 354,303.75 305.05,389.3 262.5,389.3 332.5,266.75 296.5,203.25 190.55,389.3 148,389.3 212.55,276 187.5,232.25 98,389.3 57.75,389.3"/>
+        <g class="st-word" fill-rule="evenodd">
+          <path style="--i:0" d="M 55.6 402.2 C 55 402.4 55.1 436.6 55.6 436.8 C 56.4 437.1 62.9 437 63.2 436.7 C 63.4 436.5 63.5 434.9 63.5 431 C 63.5 424.4 62.9 425.1 68.8 424.9 C 77.1 424.7 81.2 423 83.4 418.7 L 84.1 417.2 84.1 413.4 L 84.1 409.6 83.3 408.1 C 81.8 405.3 79.4 403.7 75.1 402.6 C 73.4 402.2 56.5 401.8 55.6 402.2M 63.8 409.3 C 63.3 409.8 63.4 417.3 63.9 417.7 C 64.2 418 65.3 418 68.1 418 L 71.9 417.8 73.2 417.2 C 76.6 415.4 76.5 411.3 73 409.7 C 71.6 409 64.4 408.7 63.8 409.3"/>
+          <path style="--i:1" d="M 115.1 402.3 C 115.1 402.5 115 410.3 115.1 419.8 L 115.1 436.9 118.8 436.9 C 123.7 437 123.3 437.7 123.3 430.4 C 123.3 423.5 123.1 424 125.4 424 C 126.9 424 127.1 424.1 128.9 426.6 C 129.4 427.4 130.3 428.6 130.9 429.4 C 131.4 430.1 132.2 431.1 132.5 431.6 C 132.8 432.1 133.2 432.7 133.4 432.8 C 133.5 433 133.8 433.4 134.1 433.8 C 136.5 437.3 135.8 437 140.8 437 C 146.4 437 146.4 437.5 141.1 430.4 C 135.5 422.8 135.7 423.3 137.8 422.4 C 142.4 420.3 144.1 417.4 143.9 412.1 C 143.8 406.8 141.3 404.2 135.1 402.6 C 132.8 402 115.3 401.7 115.1 402.3M 123.6 409.2 C 123 409.4 123.1 416.6 123.6 416.8 C 124.5 417.2 129.7 417 131.7 416.5 C 134.6 415.9 135.1 415.3 135.1 413 C 135.1 410.7 134.6 410.1 131.7 409.5 C 129.7 409 124.4 408.8 123.6 409.2"/>
+          <path style="--i:2" d="M 189.9 401.2 C 188.2 401.5 185.7 402.2 185.1 402.7 C 184.9 402.8 184.5 403 184.2 403 C 183 403 177 408.9 177 410 C 177 410.2 176.8 410.6 176.6 411 C 174.3 415 174.3 424 176.6 428 C 176.8 428.4 177 428.8 177 429 C 177 430.1 183 436 184.2 436 C 184.5 436 184.9 436.2 185.1 436.3 C 187.9 438.3 196.7 438.4 200.2 436.5 C 200.7 436.2 201.2 436 201.4 436 C 201.9 436 205.1 433.6 206 432.6 C 207.4 430.9 208.1 429.9 208.5 429 C 212.9 419.9 210.7 409.4 203.4 404.2 C 202.5 403.5 201.5 403 201.4 403 C 201.2 403 200.8 402.8 200.4 402.6 C 198.3 401.5 192.8 400.8 189.9 401.2M 190.8 408.2 C 188.5 409 187 410.1 185.5 411.9 C 183.4 414.6 183 421.8 184.7 425.7 C 187.2 431 193.7 432.6 198.3 428.9 C 199.3 428.2 201 425.8 201 425.2 C 201 425 201.2 424.5 201.4 424.1 C 202.1 423 202.1 416 201.4 414.9 C 201.2 414.5 201 414 201 413.8 C 201 410.8 194.1 407.1 190.8 408.2"/>
+          <path style="--i:3" d="M 258.8 402.3 C 258.6 402.5 258.5 405.4 258.5 413.5 C 258.5 428 258.2 429.8 255.9 431.2 C 252.7 433.1 249.4 431.4 248.1 427.1 C 247.8 426 247.4 425.8 246.2 426.3 C 245.4 426.7 244.6 427 242.1 427.9 C 240.6 428.5 240.4 428.9 241 430.6 C 241.7 432.5 244.7 436 245.6 436 C 245.7 436 246.1 436.2 246.5 436.5 C 248.5 437.9 254.9 438.3 258.1 437.2 C 263 435.6 265.4 432.6 266.4 427.1 C 266.9 423.8 266.9 402.4 266.4 402.2 C 265.6 401.9 259.1 402 258.8 402.3"/>
+          <path style="--i:4" d="M 298.8 402.3 C 298.4 402.7 298.4 436.3 298.8 436.7 C 299.2 437.1 324.5 437.1 324.9 436.7 C 325.4 436.3 325.4 430.7 324.9 430.3 C 324.7 430.1 322.4 430 316 430 C 305.7 430 306.8 430.4 306.8 426 C 306.8 421.7 306.2 422 312.6 421.9 L 317.9 421.9 317.9 418.5 L 317.9 415.1 312.6 415.1 C 306.4 415 306.8 415.2 306.8 412 C 306.8 408.7 305.9 409 316 409 C 326.2 409 325.3 409.4 325.3 405.5 C 325.3 403.6 325.1 402.5 324.9 402.3 C 324.5 401.9 299.2 401.9 298.8 402.3"/>
+          <path style="--i:5" d="M 368.6 401.4 C 367.7 401.5 366.4 401.9 365.9 402.1 C 365.3 402.3 364.5 402.6 364 402.8 C 360.9 403.9 356.8 408.4 356 411.5 C 355.8 412.1 355.6 412.8 355.4 412.9 C 354.5 414.1 354.6 424.4 355.6 426.4 C 355.8 426.9 356 427.4 356 427.6 C 356 429.6 361.5 436 363.2 436 C 363.4 436 363.9 436.2 364.1 436.3 C 366.9 438.3 375.4 438.4 379 436.5 C 379.5 436.2 380 436 380.1 436 C 380.2 436 380.7 435.7 381.2 435.3 C 381.7 434.9 382.3 434.5 382.5 434.4 C 385.4 432.3 386.7 429.5 385.1 429.1 C 384.7 429 384 428.8 383.5 428.6 C 383 428.4 382.3 428.1 381.9 428 C 381.5 427.9 380.8 427.6 380.3 427.5 L 379.5 427.1 378.2 428.5 C 374.4 432.2 366.5 431.2 365.1 426.9 C 365 426.6 364.8 426.2 364.5 425.9 C 362.8 423.9 363 415.7 364.9 412.4 C 367.7 407.5 373.9 406.6 377.8 410.6 C 379.3 412.1 379.5 412.2 380.6 411.6 C 381 411.4 381.6 411.2 382.1 411 C 385.4 410 386.1 409.6 385.9 408.9 C 385.4 407.4 381 403 379.9 403 C 379.8 403 379.4 402.8 379 402.6 C 377.3 401.4 371.8 400.7 368.6 401.4"/>
+          <path style="--i:6" d="M 416.1 402.3 C 415.6 402.7 415.6 408.3 416.1 408.7 C 416.3 408.9 417.8 409 421.4 409 C 425.3 409 426.5 409.1 426.7 409.3 C 426.9 409.6 427 413.7 427.1 423.3 L 427.1 436.9 431 436.9 L 434.9 436.9 435 423 L 435.1 409.1 440.4 409.1 C 443.7 409 445.7 408.9 445.9 408.7 C 446.4 408.3 446.4 402.7 445.9 402.3 C 445.5 401.9 416.5 401.9 416.1 402.3"/>
+        </g>
+      </svg>
+      <div class="boot-sub">licensed by nobody</div>
+    </div>
+    <div id="boot-mem" class="boot-mem win">
+      <div class="win-title">CARTE MÉMOIRE — EMPLACEMENT 1</div>
+      <div id="boot-mem-body" class="mem-body">Lecture en cours<span class="dots"></span></div>
+    </div>
+  </section>
+
+  <!-- ===== Écran titre ===== -->
+  <section id="screen-home" class="screen">
+    <h1 class="logo"><img id="logo-img" alt="THE WORST PRESIDENT"></h1>
+    <div class="home-cols">
+      <nav class="win menu" id="home-menu">
+        <button class="mi" id="btn-create">CRÉER UN SALON</button>
+        <div class="mi-row">
+          <button class="mi" id="btn-join">REJOINDRE</button>
+          <input id="in-code" maxlength="6" placeholder="CODE" autocapitalize="characters" spellcheck="false">
+        </div>
+        <button class="mi" id="btn-edit-profile">BOUTIQUE (MON PERSO)</button>
+        <button class="mi" id="btn-rules-home">LIVRE DES RÈGLES</button>
+      </nav>
+      <div class="win profile">
+        <div class="win-title">PROFIL CHARGÉ</div>
+        <div class="profile-body">
+          <button id="home-avatar" class="pix-av big" title="Modifier mon personnage"></button>
+          <div>
+            <div id="home-name" class="profile-name"></div>
+            <div class="muted small">Carte mémoire · bloc 1/15</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="foot"><svg class="foot-mark" aria-hidden="true"><use href="#studio-mark"/></svg>© HT PROJECT 2026 · Connexion pair-à-pair · aucune donnée stockée sur un serveur</footer>
+  </section>
+
+  <!-- ===== Salon ===== -->
+  <section id="screen-lobby" class="screen">
+    <div class="lobby">
+      <div class="win lobby-left">
+        <div class="win-title">SALON <span id="lobby-code" class="code"></span></div>
+        <button id="btn-copy" class="btn small">COPIER LE LIEN</button>
+        <ul id="lobby-players" class="player-list"></ul>
+        <div class="row">
+          <button id="btn-add-bot" class="btn small">+ AJOUTER UN BOT</button>
+          <button id="btn-edit-profile-lobby" class="btn small">MON PERSO</button>
+        </div>
+        <div id="bot-pick" class="deck-pick bot-pick"></div>
+      </div>
+      <div class="win lobby-right">
+        <div class="win-title">CONFIGURATION <button class="help-btn" data-book="0" title="Livre des règles">?</button></div>
+        <div class="mode-pick" id="mode-pick">
+          <button class="mode-card" data-mode="classic">
+            <b>VERSION CLASSIQUE</b>
+            <span>Le Président pur et dur. Rôles, échanges, jokers.</span>
+          </button>
+          <button class="mode-card" data-mode="modified">
+            <b>VERSION MODIFIÉE</b>
+            <span>Décrets, révolutions, coups d'État, fuites, promesses, sondages et discours.</span>
+          </button>
+        </div>
+        <div id="deck-pick" class="deck-pick">
+          <span>PAQUET</span>
+          <button class="deck-btn" data-deck="32">32 CARTES</button>
+          <button class="deck-btn" data-deck="40">40 CARTES</button>
+          <button class="deck-btn" data-deck="54">54 CARTES</button>
+          <span id="deck-info"></span>
+        </div>
+        <div id="room-pick" class="room-pick" aria-label="Salle"></div>
+        <div class="flag-pick">
+          <img id="lobby-flag" class="flag-thumb" alt="Drapeau de la présidence">
+          <div><b>DRAPEAU DE LA PRÉSIDENCE</b><button id="btn-flag" class="btn small">DESSINER LE DRAPEAU</button><span id="flag-host-only">Dessiné par l'hôte.</span></div>
+        </div>
+        <div id="lobby-options" class="options"></div>
+        <div class="lobby-actions">
+          <button id="btn-leave-lobby" class="btn ghost">QUITTER</button>
+          <button id="btn-start" class="btn primary">LANCER LA PARTIE</button>
+        </div>
+        <p id="lobby-wait" class="muted">En attente que l'hôte lance la partie…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Partie ===== -->
+  <section id="screen-game" class="screen">
+    <header class="topbar">
+      <div class="tb-left">
+        <span class="tb-code">SALON <b id="game-code"></b></span>
+        <span id="game-round" class="tb-chip"></span>
+        <span id="game-mode" class="tb-chip"></span>
+        <span id="chip-decree" class="tb-chip decree"></span>
+        <span id="chip-revo" class="tb-chip revo">RÉVOLUTION</span>
+      </div>
+      <div class="tb-right">
+        <button id="btn-book" class="btn small help" title="Livre des règles">?</button>
+        <button id="btn-toggle-side" class="btn small">JOURNAL</button>
+        <button id="btn-mute" class="btn small">SON</button>
+        <button id="btn-leave" class="btn small ghost">QUITTER</button>
+      </div>
+    </header>
+
+    <div id="tags" class="tags"></div>
+    <div id="trick-panel" class="trick-panel win small-win"></div>
+
+    <div id="my-tag" class="my-tag win small-win"></div>
+
+    <div class="me">
+      <div id="banner" class="banner"></div>
+      <div id="picker" class="picker win" style="display:none"></div>
+      <div id="hand" class="hand"></div>
+      <div class="actions">
+        <button id="btn-pass" class="btn">PASSER</button>
+        <button id="btn-play" class="btn primary">JOUER</button>
+      </div>
+    </div>
+
+    <aside id="side" class="side win">
+      <div class="win-title">JOURNAL</div>
+      <ul id="log" class="log"></ul>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-in" maxlength="140" placeholder="Message…" autocomplete="off">
+        <button class="btn small">OK</button>
+      </form>
+    </aside>
+
+    <!-- Bandeau « breaking news » -->
+    <div id="ticker" class="ticker"><div class="tk-label">BREAKING NEWS</div><div class="tk-text" id="ticker-text"></div></div>
+
+    <!-- Boîtes de dialogue -->
+    <div id="dlg" class="overlay dlg-ov"><div id="dlg-box" class="win dialog"></div></div>
+    <div id="speech" class="speech win"></div>
+
+    <!-- Fin de manche -->
+    <div id="overlay-results" class="overlay results-ov">
+      <div id="results-stage" class="results-stage">
+        <div id="results-stage-inner"></div>
+        <button id="btn-skip" class="btn small ghost skip">PASSER ▶▶</button>
+      </div>
+      <div id="results-final" class="win dialog results-final">
+        <div class="win-title">FIN DE LA MANCHE</div>
+        <ol id="results" class="results"></ol>
+        <div id="speech-pick"></div>
+        <div class="row">
+          <button id="btn-next" class="btn primary">MANCHE SUIVANTE</button>
+          <button id="btn-end" class="btn">TERMINER LA PARTIE</button>
+        </div>
+        <p id="results-wait" class="muted">En attente de l'hôte…</p>
+      </div>
+    </div>
+
+    <!-- Passation de pouvoir (bandes noires de cinéma) -->
+    <div id="cine" class="cine">
+      <div class="cine-bar top"></div>
+      <div class="cine-bar bottom"><span id="cine-text"></span></div>
+      <button id="btn-cine-skip" class="btn small ghost skip">PASSER ▶▶</button>
+    </div>
+
+    <!-- Intro de manche -->
+    <div id="overlay-intro" class="overlay intro">
+      <div class="intro-box">
+        <div id="intro-title" class="intro-title"></div>
+        <div id="intro-players" class="intro-players"></div>
+        <div id="intro-count" class="intro-count"></div>
+      </div>
+    </div>
+
+    <!-- Bilan de mandat -->
+    <div id="overlay-summary" class="overlay">
+      <div class="win dialog summary">
+        <div class="win-title">BILAN DE MANDAT</div>
+        <div id="summary-body"></div>
+        <button id="btn-summary-lobby" class="btn primary">RETOUR AU SALON</button>
+        <p id="summary-wait" class="muted">En attente de l'hôte…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Éditeur de personnage (secours, si la 3D est indisponible) -->
+  <div id="overlay-avatar" class="overlay">
+    <div class="win dialog editor">
+      <div class="win-title">CARTE MÉMOIRE — TON PERSONNAGE</div>
+      <div class="editor-body">
+        <div class="editor-preview">
+          <div id="av-preview" class="pix-av huge"></div>
+          <label class="field"><span>PSEUDO</span><input id="in-name" maxlength="16" autocomplete="nickname" placeholder="ex. Hugo"></label>
+          <button id="btn-av-random" class="btn small">ALÉATOIRE</button>
+        </div>
+        <div id="av-rows" class="editor-rows"></div>
+      </div>
+      <div class="row end">
+        <button id="btn-av-cancel" class="btn ghost">ANNULER</button>
+        <button id="btn-av-save" class="btn primary">SAUVEGARDER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutique : le personnage en 3D dans l'isoloir, les articles en rayon (js/shop.js) -->
+  <div id="shop" class="shop" aria-label="Boutique">
+    <div class="win shop-top">
+      <div class="shop-head">
+        <div class="win-title">AU BON CANDIDAT</div>
+        <label class="shop-name"><span>PSEUDO</span><input id="shop-name" maxlength="16" autocomplete="nickname" placeholder="ex. Hugo"></label>
+      </div>
+      <div id="shop-tabs" class="shop-tabs"></div>
+    </div>
+    <div id="shop-view" class="shop-view"><div id="shop-tip" class="shop-tip win small-win"></div></div>
+    <div class="shop-bottom">
+      <button id="btn-shop-random" class="btn">ALÉATOIRE</button>
+      <span class="shop-gap"></span>
+      <button id="btn-shop-cancel" class="btn ghost">ANNULER</button>
+      <button id="btn-shop-save" class="btn primary">SAUVEGARDER</button>
+    </div>
+  </div>
+
+  <!-- Atelier du drapeau (js/flag.js) -->
+  <div id="overlay-flag" class="overlay">
+    <div class="win dialog flag-dialog">
+      <div class="win-title">LE DRAPEAU DE LA PRÉSIDENCE</div>
+      <div class="flag-body">
+        <div class="flag-left">
+          <canvas id="flag-canvas" class="flag-canvas" aria-label="Le drapeau : clique pour dessiner"></canvas>
+          <div class="flag-tools">
+            <button class="btn small" data-tool="pen">CRAYON</button>
+            <button class="btn small" data-tool="fill">REMPLIR</button>
+            <button class="btn small" id="flag-mirror">MIROIR</button>
+            <button class="btn small" id="flag-undo">RETOUR</button>
+          </div>
+        </div>
+        <div class="flag-right">
+          <div><div class="av-label">MES 3 COULEURS</div><div id="flag-slots" class="flag-slots"></div><div id="flag-palette" class="flag-palette"></div></div>
+          <div><div class="av-label">MODÈLES</div><div id="flag-models" class="flag-models"></div></div>
+          <div><div class="av-label">EMBLÈMES (CHOISIS, PUIS POSE SUR LE DRAPEAU)</div><div id="flag-emblems" class="flag-emblems"></div></div>
+        </div>
+      </div>
+      <div class="flag-foot">
+        <button id="flag-random" class="btn">ALÉATOIRE</button>
+        <button id="flag-cancel" class="btn ghost">ANNULER</button>
+        <button id="flag-save" class="btn primary">HISSER LE DRAPEAU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Livre des règles -->
+  <div id="overlay-book" class="overlay">
+    <div class="win dialog book">
+      <div class="win-title">LIVRE DES RÈGLES <span id="book-page-no" class="muted"></span><button id="btn-book-close" class="btn small ghost close">✕</button></div>
+      <div id="book-page" class="book-page"></div>
+      <div class="book-nav">
+        <button id="btn-book-prev" class="btn small">◀ PRÉC.</button>
+        <div id="book-dots" class="book-dots"></div>
+        <button id="btn-book-next" class="btn small">SUIV. ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Déconnexion -->
+  <div id="overlay-dc" class="overlay">
+    <div class="win dialog">
+      <div class="win-title">CONNEXION PERDUE</div>
+      <p id="dc-msg">La connexion avec l'hôte a été perdue.</p>
+      <div class="row">
+        <button id="btn-reconnect" class="btn primary">SE RECONNECTER</button>
+        <button id="btn-dc-home" class="btn ghost">ÉCRAN TITRE</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="fx-layer" class="fx-layer"></div>
+  <div id="hand-cursor" class="hand-cursor" aria-hidden="true"></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/pixel.js"></script>
+  <script src="js/flag.js"></script>
+  <script src="js/ps1gl.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/perso.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/hand.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/book.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
